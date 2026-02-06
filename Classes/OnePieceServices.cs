@@ -1,8 +1,7 @@
-﻿using api_exercice.Classes;
-using System.Net;
+﻿using System.Net;
 using System.Text.Json;
 
-namespace api_exerice.Classes;
+namespace api_exercice.Classes;
 
 public class OnePieceServices
 {
@@ -24,11 +23,14 @@ public class OnePieceServices
 
         string json = await response.Content.ReadAsStringAsync();
 
-        var data = JsonSerializer.Deserialize<OnePieceResponse>(json, new JsonSerializerOptions
+        var dataArray = JsonSerializer.Deserialize<List<OnePieceResponse>>(json, new JsonSerializerOptions
         {
             PropertyNameCaseInsensitive = true
         });
 
-        return data ?? throw new Exception("Réponse vide.");
+        if (dataArray == null || dataArray.Count == 0)
+            throw new Exception($"Aucun personnage trouvé avec le nom '{characterName}'.");
+
+        return dataArray[0];
     }
 }

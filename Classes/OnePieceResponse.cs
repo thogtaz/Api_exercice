@@ -1,10 +1,11 @@
-﻿using api_exercice.Classes;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
-namespace api_exerice.Classes;
+namespace api_exercice.Classes;
 
 public class OnePieceResponse
 {
+    // Propriétés correspondant à la structure JSON de l'API
+
     [JsonPropertyName("id")]
     public int Id { get; set; }
 
