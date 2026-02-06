@@ -17,73 +17,18 @@ namespace api_exercice
         }
 
         private void InitializeCharactersList()
-        //Idéalement, j'aurai souhaité récupérer la liste des personnages directement depuis l'API,
-        // mais je ne savais pas le faire seul dans j'ai préféré faire une liste statique pour les tests et la démonstration.
-        //J'aimerai aussi par la suite ajouter des filtres de recherche.
         {
             CBName.Items.AddRange(new string[]
              {
-                "Ace",
-                "Akainu",
-                "Aokiji",
-                "Arlong",
-                "Baggy",
-                "Barbe Blanche",
-                "Barbe Noire",
-                "Bartolomeo",
-                "Big Mom",
-                "Boa Hancock",
-                "Bon Clay",
-                "Bonney",
-                "Brook",
-                "Cavendish",
-                "Chopper",
-                "Crocodile",
-                "Doflamingo",
-                "Dragon",
-                "Enel",
-                "Franky",
-                "Fujitora",
-                "Garp",
-                "Gol D. Roger",
-                "Jinbe",
-                "Kaido",
-                "Kid",
-                "Killer",
-                "King",
-                "Kizaru",
-                "Koby",
-                "Kuma",
-                "Law",
-                "Lucci",
-                "Luffy",
-                "Magellan",
-                "Marco",
-                "Mihawk",
-                "Monet",
-                "Moria",
-                "Nami",
-                "Oden",
-                "Perona",
-                "Queen",
-                "Rayleigh",
-                "Robin",
-                "Sabo",
-                "Sanji",
-                "Saturne",
-                "Sengoku",
-                "Shanks",
-                "Shiki",
-                "Shirahoshi",
-                "Smoker",
-                "Tashigi",
-                "Teach",
-                "Usopp",
-                "Vivi",
-                "Drake",
-                "X Drake", //n'existe pas et génère une erreur 404 intéressante pour les tests
-                "Yamato",
-                "Zoro"
+                "Ace", "Akainu", "Aokiji", "Arlong", "Baggy", "Barbe Blanche", "Barbe Noire",
+                "Bartolomeo", "Big Mom", "Boa Hancock", "Bon Clay", "Bonney", "Brook",
+                "Cavendish", "Chopper", "Crocodile", "Doflamingo", "Dragon", "Drake",
+                "Enel", "Franky", "Fujitora", "Garp", "Gol D. Roger", "Jinbe",
+                "Kaido", "Kid", "Killer", "King", "Kizaru", "Koby", "Kuma",
+                "Law", "Lucci", "Luffy", "Magellan", "Marco", "Mihawk", "Monet",
+                "Moria", "Nami", "Oden", "Perona", "Queen", "Rayleigh", "Robin",
+                "Sabo", "Sanji", "Saturne", "Sengoku", "Shanks", "Shiki", "Shirahoshi",
+                "Smoker", "Tashigi", "Teach", "Usopp", "Vivi", "X Drake", "Yamato", "Zoro"
              });
         }
 
@@ -107,9 +52,9 @@ namespace api_exercice
                 lblJobR.Text = character.Job ?? "-";
                 lblStatusR.Text = character.Status ?? "-";
 
+                // Gestion de l'image du fruit
                 if (character.Fruit != null && !string.IsNullOrEmpty(character.Fruit.Filename))
                 {
-                    // On passe l'URL complète contenue dans le JSON
                     await LoadFruitImage(character.Fruit.Filename);
                 }
                 else
@@ -122,11 +67,13 @@ namespace api_exercice
                 {
                     lblFruitR.Text = character.Fruit.Name ?? "-";
                     lblTypeR.Text = character.Fruit.Type ?? "-";
+                    LblDescription.Text = character.Fruit.Description ?? "Aucune description disponible.";
                 }
                 else
                 {
                     lblFruitR.Text = "Aucun";
                     lblTypeR.Text = "-";
+                    LblDescription.Text = "-";
                 }
 
                 // Afficher les infos de l'équipage
@@ -156,8 +103,6 @@ namespace api_exercice
         }
 
         private async Task LoadFruitImage(string imageUrl)
-        //Certain personnages n'ont pas d'image de fruit du démon dans la DB, ou une URL invalide
-
         {
             try
             {
@@ -191,6 +136,7 @@ namespace api_exercice
             lblFruitR.Text = "-";
             lblTypeR.Text = "-";
             lblCrewR.Text = "-";
+            LblDescription.Text = "-";
 
             if (PBImageFruit != null)
             {

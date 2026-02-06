@@ -13,4 +13,7 @@ public class FruitInfo
     //Image du fruit (URL complète)
     [JsonPropertyName("filename")]
     public string Filename { get; set; } = string.Empty;
+    //Description du fruit (URL complète)
+    [JsonPropertyName("description")]
+    public string Description { get; set; } = string.Empty;
 }

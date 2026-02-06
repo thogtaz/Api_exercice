@@ -48,6 +48,7 @@
         lblJobR = new Label();
         lblStatusR = new Label();
         btnSearch = new Button();
+        LblDescription = new Label();
         ((System.ComponentModel.ISupportInitialize)PBImageFruit).BeginInit();
         SuspendLayout();
         // 
@@ -152,7 +153,7 @@
         // 
         // PBImageFruit
         // 
-        PBImageFruit.Location = new Point(1053, 310);
+        PBImageFruit.Location = new Point(1071, 60);
         PBImageFruit.Name = "PBImageFruit";
         PBImageFruit.Size = new Size(350, 342);
         PBImageFruit.TabIndex = 12;
@@ -162,7 +163,7 @@
         // 
         lblNameR.AutoSize = true;
         lblNameR.Font = new Font("Microsoft Sans Serif", 16F);
-        lblNameR.Location = new Point(570, 235);
+        lblNameR.Location = new Point(412, 235);
         lblNameR.Name = "lblNameR";
         lblNameR.Size = new Size(27, 37);
         lblNameR.TabIndex = 13;
@@ -172,7 +173,7 @@
         // 
         lblAgeR.AutoSize = true;
         lblAgeR.Font = new Font("Microsoft Sans Serif", 16F);
-        lblAgeR.Location = new Point(570, 305);
+        lblAgeR.Location = new Point(412, 305);
         lblAgeR.Name = "lblAgeR";
         lblAgeR.Size = new Size(27, 37);
         lblAgeR.TabIndex = 14;
@@ -182,7 +183,7 @@
         // 
         lblSizeR.AutoSize = true;
         lblSizeR.Font = new Font("Microsoft Sans Serif", 16F);
-        lblSizeR.Location = new Point(570, 375);
+        lblSizeR.Location = new Point(412, 375);
         lblSizeR.Name = "lblSizeR";
         lblSizeR.Size = new Size(27, 37);
         lblSizeR.TabIndex = 15;
@@ -192,7 +193,7 @@
         // 
         lblFruitR.AutoSize = true;
         lblFruitR.Font = new Font("Microsoft Sans Serif", 16F);
-        lblFruitR.Location = new Point(570, 445);
+        lblFruitR.Location = new Point(412, 445);
         lblFruitR.Name = "lblFruitR";
         lblFruitR.Size = new Size(27, 37);
         lblFruitR.TabIndex = 16;
@@ -202,7 +203,7 @@
         // 
         lblTypeR.AutoSize = true;
         lblTypeR.Font = new Font("Microsoft Sans Serif", 16F);
-        lblTypeR.Location = new Point(570, 515);
+        lblTypeR.Location = new Point(412, 515);
         lblTypeR.Name = "lblTypeR";
         lblTypeR.Size = new Size(27, 37);
         lblTypeR.TabIndex = 17;
@@ -212,7 +213,7 @@
         // 
         lblBountyR.AutoSize = true;
         lblBountyR.Font = new Font("Microsoft Sans Serif", 16F);
-        lblBountyR.Location = new Point(570, 585);
+        lblBountyR.Location = new Point(412, 585);
         lblBountyR.Name = "lblBountyR";
         lblBountyR.Size = new Size(27, 37);
         lblBountyR.TabIndex = 18;
@@ -222,7 +223,7 @@
         // 
         lblCrewR.AutoSize = true;
         lblCrewR.Font = new Font("Microsoft Sans Serif", 16F);
-        lblCrewR.Location = new Point(570, 655);
+        lblCrewR.Location = new Point(412, 655);
         lblCrewR.Name = "lblCrewR";
         lblCrewR.Size = new Size(27, 37);
         lblCrewR.TabIndex = 19;
@@ -232,7 +233,7 @@
         // 
         lblJobR.AutoSize = true;
         lblJobR.Font = new Font("Microsoft Sans Serif", 16F);
-        lblJobR.Location = new Point(570, 725);
+        lblJobR.Location = new Point(412, 725);
         lblJobR.Name = "lblJobR";
         lblJobR.Size = new Size(27, 37);
         lblJobR.TabIndex = 20;
@@ -242,7 +243,7 @@
         // 
         lblStatusR.AutoSize = true;
         lblStatusR.Font = new Font("Microsoft Sans Serif", 16F);
-        lblStatusR.Location = new Point(570, 795);
+        lblStatusR.Location = new Point(412, 795);
         lblStatusR.Name = "lblStatusR";
         lblStatusR.Size = new Size(27, 37);
         lblStatusR.TabIndex = 21;
@@ -258,11 +259,23 @@
         btnSearch.Text = "Chercher";
         btnSearch.UseVisualStyleBackColor = true;
         // 
+        // LblDescription
+        // 
+        LblDescription.AutoSize = true;
+        LblDescription.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        LblDescription.Location = new Point(1019, 445);
+        LblDescription.MaximumSize = new Size(500, 400);
+        LblDescription.Name = "LblDescription";
+        LblDescription.Size = new Size(20, 28);
+        LblDescription.TabIndex = 23;
+        LblDescription.Text = "-";
+        // 
         // Form1
         // 
         AutoScaleDimensions = new SizeF(10F, 25F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(1584, 889);
+        Controls.Add(LblDescription);
         Controls.Add(btnSearch);
         Controls.Add(lblStatusR);
         Controls.Add(lblJobR);
@@ -314,5 +327,6 @@
         private Label lblJobR;
         private Label lblStatusR;
         private Button btnSearch;
-    }
+    private Label LblDescription;
+}
 
