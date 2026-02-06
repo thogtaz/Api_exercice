@@ -1,0 +1,13 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build folders
+bin/
+obj/
+
+# User-specific files
+*.csproj.user
+*.userosscache
+*.sln.docstates
